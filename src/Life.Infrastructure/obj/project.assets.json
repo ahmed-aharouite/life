@@ -954,6 +954,29 @@
         "build": {
           "buildTransitive/net6.0/_._": {}
         }
+      },
+      "Life.Application/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v9.0",
+        "dependencies": {
+          "Life.Domain": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Life.Application.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Life.Application.dll": {}
+        }
+      },
+      "Life.Domain/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v9.0",
+        "compile": {
+          "bin/placeholder/Life.Domain.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Life.Domain.dll": {}
+        }
       }
     }
   },
@@ -2873,11 +2896,23 @@
         "system.threading.channels.nuspec",
         "useSharedDesignerContext.txt"
       ]
+    },
+    "Life.Application/1.0.0": {
+      "type": "project",
+      "path": "../Life.Application/Life.Application.csproj",
+      "msbuildProject": "../Life.Application/Life.Application.csproj"
+    },
+    "Life.Domain/1.0.0": {
+      "type": "project",
+      "path": "../Life.Domain/Life.Domain.csproj",
+      "msbuildProject": "../Life.Domain/Life.Domain.csproj"
     }
   },
   "projectFileDependencyGroups": {
     "net9.0": [
       "Bogus >= 35.5.0",
+      "Life.Application >= 1.0.0",
+      "Life.Domain >= 1.0.0",
       "Microsoft.AspNetCore.Cryptography.KeyDerivation >= 9.0.0",
       "Microsoft.EntityFrameworkCore >= 9.0.0",
       "Microsoft.EntityFrameworkCore.Design >= 9.0.0",
@@ -2915,7 +2950,14 @@
       "frameworks": {
         "net9.0": {
           "targetAlias": "net9.0",
-          "projectReferences": {}
+          "projectReferences": {
+            "C:\\Users\\ahmed\\Documents\\Projets Perso\\life\\src\\Life.Application\\Life.Application.csproj": {
+              "projectPath": "C:\\Users\\ahmed\\Documents\\Projets Perso\\life\\src\\Life.Application\\Life.Application.csproj"
+            },
+            "C:\\Users\\ahmed\\Documents\\Projets Perso\\life\\src\\Life.Domain\\Life.Domain.csproj": {
+              "projectPath": "C:\\Users\\ahmed\\Documents\\Projets Perso\\life\\src\\Life.Domain\\Life.Domain.csproj"
+            }
+          }
         }
       },
       "warningProperties": {

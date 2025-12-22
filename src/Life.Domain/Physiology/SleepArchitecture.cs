@@ -4,7 +4,7 @@ using Life.Domain.Common;
 
 namespace Life.Domain.Physiology
 {
-    public class SleepArchitecture : ValueObject
+    public class SleepArchitecture : Entity
     {
         public DateTime BedTime { get; private set; }
         public DateTime WakeTime { get; private set; }
@@ -67,16 +67,6 @@ namespace Life.Domain.Physiology
 
             // Clamp between 0 and 100
             return Math.Max(0, Math.Min(100, recoveryScore));
-        }
-
-        protected override IEnumerable<object> GetEqualityComponents()
-        {
-            yield return BedTime;
-            yield return WakeTime;
-            yield return DeepSleepDuration;
-            yield return RemSleepDuration;
-            yield return LightSleepDuration;
-            yield return AwakeDuration;
         }
     }
 }

@@ -18,4 +18,16 @@
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Life.Application\Life.Application.csproj" />
+    <ProjectReference Include="..\Life.Infrastructure\Life.Infrastructure.csproj" />
+    <ProjectReference Include="..\Life.Domain\Life.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="Tests\**\*.cs" />
+    <EmbeddedResource Remove="Tests\**\*" />
+    <None Remove="Tests\**\*" />
+  </ItemGroup>
+
 </Project>

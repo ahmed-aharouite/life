@@ -26,10 +26,10 @@ namespace Life.Domain.Psychology
         public EmotionalCoordinates? MoodAfter { get; private set; }
         
         // When the entry was created
-        public DateTime CreatedAt { get; private set; }
+        public new DateTime CreatedAt { get; private set; }
         
         // When the entry was last updated
-        public DateTime? UpdatedAt { get; private set; }
+        public new DateTime? UpdatedAt { get; private set; }
 
         private CbtJournalEntry() { }
 
@@ -93,12 +93,12 @@ namespace Life.Domain.Psychology
 
         public bool ShowsImprovement()
         {
-            if (!MoodAfter.HasValue) return false;
+            if (MoodAfter == null) return false;
             
             // Consider it an improvement if valence increased (moved toward positive)
             // or if arousal moved toward the middle (0.5) from either extreme
-            var valenceImproved = MoodAfter.Value.Valence > MoodBefore.Valence;
-            var arousalImproved = Math.Abs(MoodAfter.Value.Arousal - 0.5) < Math.Abs(MoodBefore.Arousal - 0.5);
+            var valenceImproved = MoodAfter.Valence > MoodBefore.Valence;
+            var arousalImproved = Math.Abs(MoodAfter.Arousal - 0.5) < Math.Abs(MoodBefore.Arousal - 0.5);
             
             return valenceImproved || arousalImproved;
         }
