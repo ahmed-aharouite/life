@@ -1,9 +1,8 @@
 using System;
 using System.Threading.Tasks;
 using FluentAssertions;
-using Life.Domain.Entities;
-using Life.Domain.Interfaces;
 using Life.Domain.Physiology;
+using Life.Domain.Interfaces;
 using Life.Domain.Professional;
 using Life.Domain.Psychology;
 using Life.Infrastructure.Data;
@@ -68,7 +67,7 @@ namespace Life.Infrastructure.Tests.Unit.Data
         public async Task SaveChangesAsync_WhenCalled_SavesChanges()
         {
             // Arrange
-            var biometric = new BiometricSnapshot(50, 65, 45, 15);
+            var biometric = new BiometricSnapshot(50, 65, DateTime.UtcNow);
             _context.BiometricSnapshots.Add(biometric);
 
             // Act
@@ -97,8 +96,8 @@ namespace Life.Infrastructure.Tests.Unit.Data
         public async Task SaveChangesAsync_WithMultipleChanges_ReturnsCorrectCount()
         {
             // Arrange
-            var biometric1 = new BiometricSnapshot(50, 65, 45, 15);
-            var biometric2 = new BiometricSnapshot(55, 70, 48, 16);
+            var biometric1 = new BiometricSnapshot(50, 65, DateTime.UtcNow);
+            var biometric2 = new BiometricSnapshot(55, 70, DateTime.UtcNow.AddMinutes(5));
             
             _context.BiometricSnapshots.AddRange(biometric1, biometric2);
 
@@ -117,7 +116,7 @@ namespace Life.Infrastructure.Tests.Unit.Data
         public async Task CanAddAndRetrieveBiometricSnapshot()
         {
             // Arrange
-            var biometric = new BiometricSnapshot(50, 65, 45, 15);
+            var biometric = new BiometricSnapshot(50, 65, DateTime.UtcNow);
             
             // Act
             _context.BiometricSnapshots.Add(biometric);
@@ -130,8 +129,8 @@ namespace Life.Infrastructure.Tests.Unit.Data
             retrieved.Id.Should().Be(biometric.Id);
             retrieved.Hrv.Should().Be(50);
             retrieved.RestingHeartRate.Should().Be(65);
-            retrieved.Vo2Max.Should().Be(45);
-            retrieved.BodyFatPercentage.Should().Be(15);
+            retrieved.Vo2Max.Should().BeNull();
+            retrieved.BodyFatPercentage.Should().BeNull();
         }
 
         [Fact]
@@ -139,8 +138,9 @@ namespace Life.Infrastructure.Tests.Unit.Data
         {
             // Arrange
             var bedTime = DateTime.Today.AddHours(22);
-            var wakeTime = DateTime.Today.AddHours(6);
-            var sleep = new SleepArchitecture(bedTime, wakeTime, TimeSpan.FromHours(2), TimeSpan.FromHours(1.5), TimeSpan.FromHours(2.5), TimeSpan.FromMinutes(30));
+            var wakeTime = DateTime.Today.AddDays(1).AddHours(6);
+            // Total sleep duration must equal time in bed (8 hours)
+            var sleep = new SleepArchitecture(bedTime, wakeTime, TimeSpan.FromHours(2), TimeSpan.FromHours(2.5), TimeSpan.FromHours(3.5), TimeSpan.Zero);
             
             // Act
             _context.SleepArchitectures.Add(sleep);

@@ -51,6 +51,10 @@ namespace Life.API.Controllers
                 {
                     return BadRequest(result.Message);
                 }
+                if (result.Data == null)
+                {
+                    return StatusCode(500, "Created record data is null");
+                }
                 return CreatedAtAction(
                     nameof(GetBiometric), 
                     new { id = result.Data.Id }, 

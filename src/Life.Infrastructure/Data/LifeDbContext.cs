@@ -8,21 +8,23 @@ namespace Life.Infrastructure.Data
 {
     public class LifeDbContext : DbContext, IUnitOfWork
     {
-        public LifeDbContext(DbContextOptions<LifeDbContext> options) : base(options)
+    public LifeDbContext(DbContextOptions<LifeDbContext> options) : base(options)
         {
+            // Ensure collections are initialized
+            ChangeTracker.LazyLoadingEnabled = false;
         }
 
         // Biometric data
-        public DbSet<BiometricSnapshot> BiometricSnapshots { get; set; }
+        public DbSet<BiometricSnapshot> BiometricSnapshots { get; set; } = null!;
         
         // Sleep data
-        public DbSet<SleepArchitecture> SleepArchitectures { get; set; }
+        public DbSet<SleepArchitecture> SleepArchitectures { get; set; } = null!;
         
         // Professional data
-        public DbSet<DeepWorkSession> DeepWorkSessions { get; set; }
+        public DbSet<DeepWorkSession> DeepWorkSessions { get; set; } = null!;
         
         // Psychology data
-        public DbSet<CbtJournalEntry> CbtJournalEntries { get; set; }
+        public DbSet<CbtJournalEntry> CbtJournalEntries { get; set; } = null!;
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -34,8 +36,8 @@ namespace Life.Infrastructure.Data
                 entity.HasKey(e => e.Id);
                 entity.Property(e => e.Hrv).IsRequired();
                 entity.Property(e => e.RestingHeartRate).IsRequired();
-                entity.Property(e => e.Vo2Max).IsRequired();
-                entity.Property(e => e.BodyFatPercentage).IsRequired();
+                entity.Property(e => e.Vo2Max);
+                entity.Property(e => e.BodyFatPercentage);
                 entity.Property(e => e.RecordedAt).IsRequired();
             });
 
@@ -68,7 +70,23 @@ namespace Life.Infrastructure.Data
                 entity.HasKey(e => e.Id);
                 entity.Property(e => e.Trigger).IsRequired().HasMaxLength(1000);
                 entity.Property(e => e.AutomaticThought).IsRequired().HasMaxLength(1000);
+                entity.Property(e => e.Distortion).IsRequired();
                 entity.Property(e => e.RationalResponse).IsRequired().HasMaxLength(1000);
+                
+                // Configure MoodBefore as an owned entity (Value Object)
+                entity.OwnsOne(e => e.MoodBefore, owned =>
+                {
+                    owned.Property(c => c.Valence).HasColumnName("MoodBefore_Valence");
+                    owned.Property(c => c.Arousal).HasColumnName("MoodBefore_Arousal");
+                });
+                
+                // Configure MoodAfter as an owned entity (Value Object)
+                entity.OwnsOne(e => e.MoodAfter, owned =>
+                {
+                    owned.Property(c => c.Valence).HasColumnName("MoodAfter_Valence");
+                    owned.Property(c => c.Arousal).HasColumnName("MoodAfter_Arousal");
+                });
+                
                 entity.Property(e => e.CreatedAt).IsRequired();
                 entity.Property(e => e.UpdatedAt);
             });

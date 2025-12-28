@@ -143,7 +143,7 @@ namespace Life.Infrastructure.Tests.Integration.Repositories
 
             // Assert
             var updated = await _context.CbtJournalEntries.FindAsync(entry.Id);
-            updated.Trigger.Should().Be("Updated Trigger");
+            updated!.Trigger.Should().Be("Updated Trigger");
             updated.AutomaticThought.Should().Be("Updated Thought");
             updated.Distortion.Should().Be(CognitiveDistortion.AllOrNothingThinking);
             updated.RationalResponse.Should().Be("Updated Response");
@@ -179,16 +179,14 @@ namespace Life.Infrastructure.Tests.Integration.Repositories
             
             _context.CbtJournalEntries.Add(entry);
             await _context.SaveChangesAsync();
-            _context.ChangeTracker.Clear();
 
             // Act
             entry.UpdateMoodAfter(moodAfter);
-            _repository.Update(entry);
             await _repository.UnitOfWork.SaveChangesAsync();
 
             // Assert
             var updated = await _context.CbtJournalEntries.FindAsync(entry.Id);
-            updated.MoodAfter.Should().Be(moodAfter);
+            updated!.MoodAfter.Should().Be(moodAfter);
             updated.UpdatedAt.Should().NotBeNull();
         }
 
@@ -226,8 +224,8 @@ namespace Life.Infrastructure.Tests.Integration.Repositories
             // Assert
             result.Should().HaveCount(2);
             result.Should().AllSatisfy(e => e.MoodAfter.Should().NotBeNull());
-            result.Should().Contain(e => e.MoodAfter.Valence == 0.2);
-            result.Should().Contain(e => e.MoodAfter.Valence == 0.6);
+            result.Should().Contain(e => e.MoodAfter!.Valence == 0.2);
+            result.Should().Contain(e => e.MoodAfter!.Valence == 0.6);
         }
 
         public void Dispose()

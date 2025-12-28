@@ -93,13 +93,14 @@ namespace Life.API.Tests.Integration.Controllers
             _mockService.Setup(s => s.RecordBiometricAsync(It.IsAny<CreateBiometricDto>()))
                 .ReturnsAsync(ServiceResult<BiometricDto>.Ok(created, "Created"));
 
+
             // Act
             var result = await _controller.CreateBiometric(dto);
 
             // Assert
             var createdResult = Assert.IsType<CreatedAtActionResult>(result);
             createdResult.ActionName.Should().Be(nameof(BiometricController.GetBiometric));
-            createdResult.RouteValues["id"].Should().Be(created.Id);
+            createdResult.RouteValues!["id"].Should().Be(created.Id);
             var returnValue = Assert.IsType<BiometricDto>(createdResult.Value);
             returnValue.Hrv.Should().Be(dto.Hrv);
         }

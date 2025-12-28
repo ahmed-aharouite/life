@@ -5,12 +5,11 @@ using Life.Application.Common;
 using Life.Application.DTOs;
 using Life.Application.Interfaces;
 using Life.Application.Services;
-using Life.Domain.Entities;
+using Life.Domain.Physiology;
 using Life.Domain.Interfaces;
 using Moq;
 using Xunit;
 using Xunit.Abstractions;
-using Microsoft.Extensions.Logging;
 
 namespace Life.Application.Tests.Application.Services
 {
@@ -43,7 +42,7 @@ namespace Life.Application.Tests.Application.Services
             };
 
             _mockRepository.Setup(r => r.AddAsync(It.IsAny<BiometricSnapshot>()))
-                .ReturnsAsync((BiometricSnapshot b) => b);
+                .Returns(Task.CompletedTask);
 
             // Act
             var result = await _service.RecordBiometricAsync(dto);
@@ -97,7 +96,7 @@ namespace Life.Application.Tests.Application.Services
             // Arrange
             var id = Guid.NewGuid();
             _mockRepository.Setup(r => r.GetByIdAsync(id))
-                .ReturnsAsync((BiometricSnapshot)null);
+                .ReturnsAsync((BiometricSnapshot?)null);
 
             // Act
             var result = await _service.GetBiometricAsync(id);
@@ -153,7 +152,7 @@ namespace Life.Application.Tests.Application.Services
             // Arrange
             var id = Guid.NewGuid();
             _mockRepository.Setup(r => r.GetByIdAsync(id))
-                .ReturnsAsync((BiometricSnapshot)null);
+                .ReturnsAsync((BiometricSnapshot?)null);
 
             var dto = new UpdateBiometricDto { Id = id, Hrv = 55 };
 
@@ -199,7 +198,7 @@ namespace Life.Application.Tests.Application.Services
             // Arrange
             var id = Guid.NewGuid();
             _mockRepository.Setup(r => r.GetByIdAsync(id))
-                .ReturnsAsync((BiometricSnapshot)null);
+                .ReturnsAsync((BiometricSnapshot?)null);
 
             // Act
             var result = await _service.DeleteBiometricAsync(id);

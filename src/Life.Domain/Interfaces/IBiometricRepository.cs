@@ -7,7 +7,7 @@ namespace Life.Domain.Interfaces
     public interface IBiometricRepository
     {
         IUnitOfWork UnitOfWork { get; }
-        Task<BiometricSnapshot> GetByIdAsync(Guid id);
+        Task<BiometricSnapshot?> GetByIdAsync(Guid id);
         Task AddAsync(BiometricSnapshot biometric);
         void Update(BiometricSnapshot biometric);
         void Delete(BiometricSnapshot biometric);

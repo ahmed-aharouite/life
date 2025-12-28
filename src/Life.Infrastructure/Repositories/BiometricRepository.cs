@@ -17,7 +17,7 @@ namespace Life.Infrastructure.Repositories
             _context = context;
         }
 
-        public async Task<BiometricSnapshot> GetByIdAsync(Guid id)
+        public async Task<BiometricSnapshot?> GetByIdAsync(Guid id)
         {
             return await _context.BiometricSnapshots.FindAsync(id);
         }

@@ -1,7 +1,7 @@
 using System;
 using System.Threading.Tasks;
 using FluentAssertions;
-using Life.Domain.Entities;
+using Life.Domain.Physiology;
 using Life.Infrastructure.Data;
 using Life.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
@@ -83,7 +83,7 @@ namespace Life.Infrastructure.Tests.Integration.Repositories
 
             // Assert
             var updated = await _context.BiometricSnapshots.FindAsync(snapshot.Id);
-            updated.Hrv.Should().Be(60);
+            updated?.Hrv.Should().Be(60);
         }
 
         [Fact]

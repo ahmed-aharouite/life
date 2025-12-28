@@ -16,14 +16,17 @@ namespace Life.Domain.Professional
         public DateTime? EndTime { get; private set; }
         
         // Description of the deep work activity
-        public string Description { get; private set; }
+        public string Description { get; private set; } = string.Empty;
         
-        // Calculated properties
+        // Computed properties
         public TimeSpan? Duration => EndTime.HasValue ? EndTime.Value - StartTime : null;
+        public double FlowPotential => CalculateFlowPotential();
         public bool IsInProgress => !EndTime.HasValue;
-        public int FlowPotential => Math.Abs(ChallengeLevel - SkillLevel);
 
-        private DeepWorkSession() { }
+        private DeepWorkSession() 
+        {
+            Description = string.Empty;
+        }
 
         public DeepWorkSession(int challengeLevel, int skillLevel, string description)
         {
@@ -50,12 +53,15 @@ namespace Life.Domain.Professional
             EndTime = DateTime.UtcNow;
             UpdateTimestamp();
         }
-
-        public bool WasFlowLikely()
+        
+        public bool WasFlowLikely() => Math.Abs(ChallengeLevel - SkillLevel) <= 1;
+        
+        private double CalculateFlowPotential()
         {
-            // Flow is likely when challenge and skill levels are balanced
-            // within 1 point of each other
-            return Math.Abs(ChallengeLevel - SkillLevel) <= 1;
+            // Flow is optimal when challenge matches skill level
+            // Returns value between 0 and 1
+            int difference = Math.Abs(ChallengeLevel - SkillLevel);
+            return Math.Max(0, 1 - (difference / 10.0));
         }
 
         public void UpdateChallengeLevel(int newChallengeLevel)

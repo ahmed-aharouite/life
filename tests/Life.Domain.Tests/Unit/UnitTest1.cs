@@ -1,4 +1,4 @@
-﻿namespace Life.Architecture.Tests;
+﻿namespace Life.Domain.UnitTests;
 
 public class UnitTest1
 {

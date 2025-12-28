@@ -4,6 +4,7 @@ using Life.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace Life.Infrastructure.Repositories
@@ -18,7 +19,7 @@ namespace Life.Infrastructure.Repositories
             _context = context;
         }
 
-        public async Task<CbtJournalEntry> GetByIdAsync(Guid id)
+        public async Task<CbtJournalEntry?> GetByIdAsync(Guid id)
         {
             return await _context.CbtJournalEntries.FindAsync(id);
         }
@@ -26,6 +27,28 @@ namespace Life.Infrastructure.Repositories
         public async Task<IEnumerable<CbtJournalEntry>> GetAllAsync()
         {
             return await _context.CbtJournalEntries.ToListAsync();
+        }
+
+        public async Task<IEnumerable<CbtJournalEntry>> GetByDateRangeAsync(DateTime startDate, DateTime endDate)
+        {
+            return await _context.CbtJournalEntries
+                .Where(e => e.CreatedAt >= startDate && e.CreatedAt <= endDate)
+                .ToListAsync();
+        }
+
+        public async Task<IEnumerable<CbtJournalEntry>> GetLatestEntriesAsync(int count)
+        {
+            return await _context.CbtJournalEntries
+                .OrderByDescending(e => e.CreatedAt)
+                .Take(count)
+                .ToListAsync();
+        }
+
+        public async Task<IEnumerable<CbtJournalEntry>> GetByDistortionAsync(CognitiveDistortion distortion)
+        {
+            return await _context.CbtJournalEntries
+                .Where(e => e.Distortion == distortion)
+                .ToListAsync();
         }
 
         public async Task AddAsync(CbtJournalEntry entry)

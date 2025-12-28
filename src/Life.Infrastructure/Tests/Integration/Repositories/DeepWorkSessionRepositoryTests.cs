@@ -42,7 +42,7 @@ namespace Life.Infrastructure.Tests.Integration.Repositories
             // Assert
             var savedSession = await _context.DeepWorkSessions.FirstOrDefaultAsync();
             savedSession.Should().NotBeNull();
-            savedSession.ChallengeLevel.Should().Be(challengeLevel);
+            savedSession!.ChallengeLevel.Should().Be(challengeLevel);
             savedSession.SkillLevel.Should().Be(skillLevel);
             savedSession.Description.Should().Be(description);
             savedSession.IsInProgress.Should().BeTrue();
@@ -99,7 +99,7 @@ namespace Life.Infrastructure.Tests.Integration.Repositories
 
             // Assert
             var updated = await _context.DeepWorkSessions.FindAsync(session.Id);
-            updated.ChallengeLevel.Should().Be(8);
+            updated!.ChallengeLevel.Should().Be(8);
             updated.SkillLevel.Should().Be(7);
             updated.Description.Should().Be("Refactoring legacy code");
         }
@@ -140,7 +140,7 @@ namespace Life.Infrastructure.Tests.Integration.Repositories
 
             // Assert
             var updated = await _context.DeepWorkSessions.FindAsync(session.Id);
-            updated.ChallengeLevel.Should().Be(9);
+            updated!.ChallengeLevel.Should().Be(9);
             updated.EndTime.Should().NotBeNull();
             updated.IsInProgress.Should().BeFalse();
         }
